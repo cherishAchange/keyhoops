@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Swift Package Manager / Xcode
+.build/
+.swiftpm/
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+
+# Build & release artifacts
+KeyHoops.app/
+dist/
+*.dmg
+*.icns.tmp
