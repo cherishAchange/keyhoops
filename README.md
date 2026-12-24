@@ -43,12 +43,12 @@
 ## 从源码构建与公证发布
 
 ```bash
-# 本地快速编译打包
-./build_app.sh
+# 本地快速编译打包（输出到 dist/KeyHoops.app）
+./scripts/build_app.sh
 
 # 编译 Universal 通用版 + Developer ID 正式签名 + 生成 DMG
-./release_dmg.sh
+./scripts/release_dmg.sh
 
 # 一键公证并装订 Apple 票据（需先通过 xcrun notarytool store-credentials 配置凭据）
-./release_dmg.sh --notarize
+./scripts/release_dmg.sh --notarize
 ```

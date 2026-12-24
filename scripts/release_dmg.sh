@@ -5,11 +5,12 @@ set -euo pipefail
 # packages KeyHoops-1.0.0-Universal.dmg, and optionally notarizes & staples via Apple notarytool.
 #
 # Usage:
-#   ./release_dmg.sh                          # Build + sign Universal DMG (no notarization)
-#   ./release_dmg.sh --notarize               # Build + sign + Apple Notarize + Staple (uses profile 'keyhoops-notary')
-#   ./release_dmg.sh --notarize --profile XXX # Use a custom notarytool keychain profile
+#   ./scripts/release_dmg.sh                          # Build + sign Universal DMG (no notarization)
+#   ./scripts/release_dmg.sh --notarize               # Build + sign + Apple Notarize + Staple (uses profile 'keyhoops-notary')
+#   ./scripts/release_dmg.sh --notarize --profile XXX # Use a custom notarytool keychain profile
 
-ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 APP_NAME="KeyHoops"
 VERSION="1.0.0"
 DIST_DIR="$ROOT_DIR/dist"
@@ -28,12 +29,12 @@ while [[ $# -gt 0 ]]; do
 done
 
 # 1. Build Universal + Developer ID signed .app
-"$ROOT_DIR/build_app.sh" --universal --release
+"$SCRIPT_DIR/build_app.sh" --universal --release
 
 # 2. Prepare clean DMG staging folder with KeyHoops.app + Applications symlink
 rm -rf "$STAGING_DIR" "$DMG_PATH"
 mkdir -p "$STAGING_DIR"
-cp -R "$ROOT_DIR/$APP_NAME.app" "$STAGING_DIR/"
+cp -R "$DIST_DIR/$APP_NAME.app" "$STAGING_DIR/"
 ln -s /Applications "$STAGING_DIR/Applications"
 
 echo "Creating DMG: $DMG_PATH ..."
@@ -68,5 +69,5 @@ if [ "$NOTARIZE" = true ]; then
 else
     echo "✅ Signed Universal DMG ready at: $DMG_PATH"
     echo "   To notarize for zero Gatekeeper warnings on other Macs, run:"
-    echo "   ./release_dmg.sh --notarize"
+    echo "   ./scripts/release_dmg.sh --notarize"
 fi

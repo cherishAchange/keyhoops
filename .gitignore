@@ -9,7 +9,7 @@
 xcuserdata/
 
 # Build & release artifacts
-KeyHoops.app/
+*.app/
 dist/
 *.dmg
 *.icns.tmp
